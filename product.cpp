@@ -1,10 +1,9 @@
-#include<iostream>
+#include "utils.h"
+
 using namespace std;
 
-int main(){
-    string s1, s2;
-    cout<<"enter 2 numbers:"<<endl;
-    cin>>s1>>s2;
-    cout<<s1<<"\t"<<s2<endl;
+int main() {
+    auto [s1, s2] = utils::readTwoStrings("enter 2 numbers:");
+    cout << s1 << "\t" << s2 << endl;
     return 0;
 }
