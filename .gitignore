@@ -1,0 +1,11 @@
+# Compiled test binaries
+test_occurrence_utils
+test_string_multiply
+
+# Object files
+*.o
+*.obj
+
+# Executables
+*.out
+*.exe
