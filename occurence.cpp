@@ -6,7 +6,16 @@ using namespace std;
 int main() {
     char input[1000];
     cout << "Enter a string: ";
-    cin.getline(input, 1000);
+
+    if (!cin.getline(input, 1000)) {
+        cerr << "Error: Failed to read input." << endl;
+        return 1;
+    }
+
+    if (strlen(input) == 0) {
+        cerr << "Error: Empty input string." << endl;
+        return 1;
+    }
 
     int charCount[256] = {0};
     char uniqueChars[256] = {0};
@@ -27,6 +36,10 @@ int main() {
             }
         }
         if (!found) {
+            if (uniqueIndex >= 256) {
+                cerr << "Error: Too many unique characters." << endl;
+                return 1;
+            }
             uniqueChars[uniqueIndex++] = input[i];
         }
     }
