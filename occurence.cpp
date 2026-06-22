@@ -1,39 +1,28 @@
 #include <iostream>
-#include <cstring>
+#include <string>
 
 using namespace std;
 
 int main() {
-    char input[1000];
+    string input;
     cout << "Enter a string: ";
-    cin.getline(input, 1000);
+    getline(cin, input);
 
     int charCount[256] = {0};
-    char uniqueChars[256] = {0};
-    int uniqueIndex = 0;
+    string uniqueChars;
 
-    // First pass: count occurrences
-    for (int i = 0; input[i] != '\0'; i++) {
+    for (size_t i = 0; i < input.size(); i++) {
         charCount[static_cast<unsigned char>(input[i])]++;
     }
 
-    // Second pass: build unique characters in order
-    for (int i = 0; input[i] != '\0'; i++) {
-        bool found = false;
-        for (int j = 0; j < uniqueIndex; j++) {
-            if (uniqueChars[j] == input[i]) {
-                found = true;
-                break;
-            }
-        }
-        if (!found) {
-            uniqueChars[uniqueIndex++] = input[i];
+    for (size_t i = 0; i < input.size(); i++) {
+        if (uniqueChars.find(input[i]) == string::npos) {
+            uniqueChars += input[i];
         }
     }
 
-    // Output
     cout << "Processed string with counts:\n";
-    for (int i = 0; i < uniqueIndex; i++) {
+    for (size_t i = 0; i < uniqueChars.size(); i++) {
         cout << uniqueChars[i] << charCount[static_cast<unsigned char>(uniqueChars[i])] << " ";
     }
     cout << endl;
